@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>概念樣品｜簡單形象網站</title>
+  <style>
+    :root{--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--bg:#f7f5f1;--card:#fff;--accent:#b45309;--accent-dark:#92400e;--soft:#fff7ed}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"SF Pro Text","Noto Sans TC",sans-serif}
+    .wrap{max-width:1080px;margin:0 auto;padding:24px 18px 56px}
+    .demo{display:inline-flex;align-items:center;padding:4px 11px;border:1px solid #fed7aa;border-radius:999px;background:#ffedd5;color:var(--accent-dark);font-size:13px;font-weight:700}
+    header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin:22px 0 28px}
+    h1{font-size:clamp(31px,6vw,58px);line-height:1.12;letter-spacing:-.04em;margin:0 0 12px}
+    .lead{max-width:650px;color:var(--muted);margin:0}
+    .layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:16px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 8px 26px rgba(31,41,55,.05)}
+    .hero{background:linear-gradient(135deg,#7c2d12 0%,#d97706 48%,#fde68a 100%);color:#fff;min-height:290px;display:flex;align-items:flex-end;position:relative;overflow:hidden}
+    .hero:after{content:"";position:absolute;inset:20px 28px auto auto;width:170px;height:170px;border:1px solid rgba(255,255,255,.4);border-radius:50%;box-shadow:0 0 0 18px rgba(255,255,255,.1),0 0 0 38px rgba(255,255,255,.08)}
+    .hero-copy{position:relative;z-index:1;max-width:650px}.hero-copy p{margin:0;color:rgba(255,255,255,.9)}
+    .tag{display:inline-block;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.18);font-size:12px;margin-bottom:10px}
+    .section-title{font-size:21px;margin:0 0 10px}.muted{color:var(--muted);font-size:14px}
+    .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:15px}.photo{min-height:120px;border-radius:14px;padding:12px;display:flex;align-items:flex-end;color:#fff;font-weight:700;background:linear-gradient(145deg,#1e3a8a,#60a5fa)}.photo:nth-child(2){background:linear-gradient(145deg,#14532d,#86efac)}.photo:nth-child(3){background:linear-gradient(145deg,#581c87,#f0abfc)}
+    .contact{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;padding:10px 14px;background:var(--accent);color:#fff;text-decoration:none;font:inherit;font-weight:700;cursor:pointer}.btn:hover{background:var(--accent-dark)}.btn.alt{background:var(--soft);color:var(--accent-dark);border:1px solid #fed7aa}
+    .field{margin:13px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}.field input,.field textarea{width:100%;font:inherit;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;color:var(--ink)}.field textarea{min-height:92px;resize:vertical}.status{min-height:22px;color:#166534;font-size:13px;margin-top:10px}
+    .note{margin:22px 0 0;color:var(--muted);font-size:13px}.footer{margin-top:26px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+    @media(max-width:780px){header{display:block}.layout{grid-template-columns:1fr}.photos{grid-template-columns:1fr 1fr}.photo:last-child{grid-column:span 2}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="demo">Concept Demo · 概念樣品 · 非正式系統</span>
+    <header>
+      <div>
+        <h1 id="siteTitle">暖陽生活選物</h1>
+        <p class="lead" id="siteIntro">以簡單的照片與文字介紹服務，讓訪客快速找到想了解的內容。</p>
+      </div>
+      <button class="btn alt" id="resetTop" type="button">還原示範內容</button>
+    </header>
+
+    <section class="layout">
+      <div>
+        <article class="card hero">
+          <div class="hero-copy">
+            <span class="tag">手機與桌機皆可閱讀</span>
+            <h2 id="heroTitle">把想介紹的內容放在一頁裡</h2>
+            <p id="heroText">這裡示範照片、文字、聯絡入口與自行更新內容的簡單流程。</p>
+            <div class="contact">
+              <a class="btn" href="#contact">LINE（示意）</a>
+              <a class="btn alt" href="#contact">Email（示意）</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card" style="margin-top:16px">
+          <h2 class="section-title">照片與內容展示</h2>
+          <p class="muted">圖片目前使用示意色塊；正式合作後可換成業主提供的照片。</p>
+          <div class="photos">
+            <div class="photo">作品照片 A</div>
+            <div class="photo">作品照片 B</div>
+            <div class="photo">作品照片 C</div>
+          </div>
+        </article>
+      </div>
+
+      <aside class="card" id="contact">
+        <h2 class="section-title">簡單內容更新</h2>
+        <p class="muted">修改欄位後按儲存，預覽內容會立即更新；資料只保存在此瀏覽器的 localStorage。</p>
+        <div class="field"><label for="editTitle">網站標題</label><input id="editTitle" type="text"></div>
+        <div class="field"><label for="editIntro">首頁介紹</label><textarea id="editIntro"></textarea></div>
+        <div class="field"><label for="editHero">主視覺文字</label><textarea id="editHero"></textarea></div>
+        <button class="btn" id="save" type="button">儲存示範內容</button>
+        <div class="status" id="status" aria-live="polite"></div>
+      </aside>
+    </section>
+
+    <p class="note">本頁依照目前需求先示範一條可操作的概念流程：查看一頁式內容 → 修改文字 → 儲存後更新預覽。正式合作後才會依實際照片、文字、聯絡連結與維護方式完成正式頁面，並補上必要的部署與例外處理。</p>
+    <footer class="footer">No client data, credentials, paid API, real contact account, domain, hosting account, or outbound message is used in this demo.</footer>
+  </main>
+  <script>
+    const defaults = {
+      title: '暖陽生活選物',
+      intro: '以簡單的照片與文字介紹服務，讓訪客快速找到想了解的內容。',
+      hero: '這裡示範照片、文字、聯絡入口與自行更新內容的簡單流程。'
+    };
+    const $ = (id) => document.getElementById(id);
+    function readState(){
+      try { return {...defaults, ...(JSON.parse(localStorage.getItem('tasker-demo-site') || '{}'))}; }
+      catch { return {...defaults}; }
+    }
+    function render(){
+      const s = readState();
+      $('siteTitle').textContent = s.title;
+      $('siteIntro').textContent = s.intro;
+      $('heroTitle').textContent = s.title;
+      $('heroText').textContent = s.hero;
+      $('editTitle').value = s.title;
+      $('editIntro').value = s.intro;
+      $('editHero').value = s.hero;
+    }
+    $('save').addEventListener('click', () => {
+      const value = {title: $('editTitle').value.trim() || defaults.title, intro: $('editIntro').value.trim() || defaults.intro, hero: $('editHero').value.trim() || defaults.hero};
+      localStorage.setItem('tasker-demo-site', JSON.stringify(value));
+      render();
+      $('status').textContent = '已更新示範內容（僅保存在本瀏覽器）';
+    });
+    $('resetTop').addEventListener('click', () => {
+      localStorage.removeItem('tasker-demo-site');
+      render();
+      $('status').textContent = '已還原示範內容';
+    });
+    render();
+  </script>
+</body>
+</html>
